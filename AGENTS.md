@@ -24,6 +24,8 @@ This file gives a concise overview of the Pository repository layout and respons
   - `app/`, `components/`, `lib/` contain UI pages, components and the API client
   - `lib/api.ts` - frontend client that talks to the backend API (uses `X-Api-Key` header)
 
+- `go/` - Go port of the server, MCP tool and backfill script, kept at behavioural parity with `src/` (not packaged yet). A behaviour change in `src/` needs the same change in `go/`; `node go/parity/parity.mjs` compares the two. See `go/README.md`.
+
 - `tests/`
   - Unit and integration tests run via `npm test` (Node's `--test` harness with `tsx` import)
 

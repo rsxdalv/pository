@@ -94,7 +94,12 @@ export interface Metrics {
   avgLatency: number;
 }
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3222";
+// A static export served by the API itself (see next.config.mjs) uses its own origin.
+export const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NEXT_PUBLIC_SAME_ORIGIN === "1" && typeof window !== "undefined"
+    ? window.location.origin
+    : "http://localhost:3222");
 
 /** Public base URL for apt clients of a given repo, e.g. https://host/apt/default */
 export function aptRepoUrl(repo: string): string {

@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { spawn, ChildProcess } from "node:child_process";
+import { serverCommand } from "./server-command.js";
 
 describe("API Integration Tests", () => {
   let serverProcess: ChildProcess | null = null;
@@ -40,7 +41,8 @@ adminKey: ${adminKey}
     fs.writeFileSync(path.join(configDir, "api-keys.json"), '{"keys":[]}');
 
     // Start server
-    serverProcess = spawn("node", ["--import=tsx", "src/index.ts", configPath], {
+    const [command, ...args] = serverCommand(configPath);
+    serverProcess = spawn(command, args, {
       cwd: process.cwd(),
       stdio: "pipe",
     });
