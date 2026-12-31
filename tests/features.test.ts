@@ -7,6 +7,7 @@ import os from "node:os";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { spawn, execFileSync, ChildProcess } from "node:child_process";
+import { serverCommand } from "./server-command.js";
 
 interface TestServer {
   base: string;
@@ -36,7 +37,8 @@ adminKey: ${adminKey}
 ${extraConfig}
 `
   );
-  const proc = spawn("node", ["--import=tsx", "src/index.ts", configPath], {
+  const [command, ...args] = serverCommand(configPath);
+  const proc = spawn(command, args, {
     cwd: process.cwd(),
     stdio: "pipe",
     env: { ...process.env, ...env },
